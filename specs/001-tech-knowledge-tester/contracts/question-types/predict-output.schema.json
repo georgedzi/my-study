@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tech-knowledge-tester.local/schemas/predict-output.schema.json",
+  "title": "Predict the output",
+  "description": "State exactly what the code prints or returns.",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/envelope"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "predict-output"
+    },
+    "content": {
+      "type": "object",
+      "properties": {
+        "language": {
+          "$ref": "common.schema.json#/$defs/language"
+        },
+        "code": {
+          "$ref": "common.schema.json#/$defs/codeText"
+        }
+      },
+      "required": [
+        "language",
+        "code"
+      ],
+      "additionalProperties": false
+    },
+    "answer": {
+      "type": "object",
+      "properties": {
+        "output": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 5000
+        }
+      },
+      "required": [
+        "output"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "type",
+    "content",
+    "answer"
+  ],
+  "unevaluatedProperties": false,
+  "examples": [
+    {
+      "type": "predict-output",
+      "prompt": "What does this print?",
+      "content": {
+        "language": "java",
+        "code": "for (int i = 0; i < 3; i++) {\n    System.out.println(i);\n}"
+      },
+      "answer": {
+        "output": "0\n1\n2"
+      }
+    }
+  ]
+}

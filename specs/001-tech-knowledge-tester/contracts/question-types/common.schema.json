@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tech-knowledge-tester.local/schemas/common.schema.json",
+  "title": "Parts shared by every question type",
+  "$defs": {
+    "envelope": {
+      "type": "object",
+      "description": "Fields every question has. Each type schema adds type, content, and answer.",
+      "properties": {
+        "prompt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000,
+          "pattern": "\\S",
+          "description": "Plain text shown to the learner. Line breaks are kept. Put code in content, not here."
+        },
+        "explanation": {
+          "type": "string",
+          "maxLength": 8000,
+          "description": "Plain text shown after grading."
+        },
+        "difficulty": {
+          "enum": [
+            "easy",
+            "medium",
+            "hard"
+          ]
+        }
+      },
+      "required": [
+        "prompt"
+      ]
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,20}$"
+    },
+    "language": {
+      "type": "string",
+      "pattern": "^[a-z0-9+#.-]{1,30}$",
+      "description": "Lower-case language name for highlighting, such as typescript, java, csharp, html, or plaintext."
+    },
+    "codeText": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20000,
+      "pattern": "\\S"
+    },
+    "codeBlock": {
+      "type": "object",
+      "properties": {
+        "language": {
+          "$ref": "#/$defs/language"
+        },
+        "text": {
+          "$ref": "#/$defs/codeText"
+        }
+      },
+      "required": [
+        "language",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "item": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        }
+      },
+      "required": [
+        "id",
+        "text"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

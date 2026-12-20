@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tech-knowledge-tester.local/schemas/matching.schema.json",
+  "title": "Matching",
+  "description": "Pair each left item with one right item. The right list may hold extra items that match nothing.",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/envelope"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "matching"
+    },
+    "content": {
+      "type": "object",
+      "properties": {
+        "left": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/item"
+          },
+          "minItems": 2,
+          "maxItems": 12
+        },
+        "right": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/item"
+          },
+          "minItems": 2,
+          "maxItems": 15
+        }
+      },
+      "required": [
+        "left",
+        "right"
+      ],
+      "additionalProperties": false
+    },
+    "answer": {
+      "type": "object",
+      "properties": {
+        "pairs": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "properties": {
+              "leftId": {
+                "$ref": "common.schema.json#/$defs/id"
+              },
+              "rightId": {
+                "$ref": "common.schema.json#/$defs/id"
+              }
+            },
+            "required": [
+              "leftId",
+              "rightId"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "pairs"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "type",
+    "content",
+    "answer"
+  ],
+  "unevaluatedProperties": false,
+  "examples": [
+    {
+      "type": "matching",
+      "prompt": "Match each Angular feature to its purpose.",
+      "content": {
+        "left": [
+          {
+            "id": "l1",
+            "text": "Pipe"
+          },
+          {
+            "id": "l2",
+            "text": "Guard"
+          }
+        ],
+        "right": [
+          {
+            "id": "r1",
+            "text": "Controls navigation"
+          },
+          {
+            "id": "r2",
+            "text": "Transforms displayed values"
+          }
+        ]
+      },
+      "answer": {
+        "pairs": [
+          {
+            "leftId": "l1",
+            "rightId": "r2"
+          },
+          {
+            "leftId": "l2",
+            "rightId": "r1"
+          }
+        ]
+      }
+    }
+  ]
+}

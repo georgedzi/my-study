@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tech-knowledge-tester.local/schemas/fill-in-code.schema.json",
+  "title": "Fill in the code",
+  "description": "Code with numbered blanks written as ___1___, ___2___, and so on.",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/envelope"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "fill-in-code"
+    },
+    "content": {
+      "type": "object",
+      "properties": {
+        "language": {
+          "$ref": "common.schema.json#/$defs/language"
+        },
+        "template": {
+          "type": "string",
+          "maxLength": 20000,
+          "pattern": "___[1-9][0-9]?___",
+          "description": "Each marker ___n___ appears exactly once."
+        }
+      },
+      "required": [
+        "language",
+        "template"
+      ],
+      "additionalProperties": false
+    },
+    "answer": {
+      "type": "object",
+      "properties": {
+        "blanks": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "type": "object",
+            "properties": {
+              "number": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 99
+              },
+              "accepted": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500,
+                  "pattern": "\\S"
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "number",
+              "accepted"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "blanks"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "type",
+    "content",
+    "answer"
+  ],
+  "unevaluatedProperties": false,
+  "examples": [
+    {
+      "type": "fill-in-code",
+      "prompt": "Complete the signal declaration and read its value.",
+      "content": {
+        "language": "typescript",
+        "template": "const count = ___1___(0);\nconsole.log(count___2___);"
+      },
+      "answer": {
+        "blanks": [
+          {
+            "number": 1,
+            "accepted": [
+              "signal"
+            ]
+          },
+          {
+            "number": 2,
+            "accepted": [
+              "()"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

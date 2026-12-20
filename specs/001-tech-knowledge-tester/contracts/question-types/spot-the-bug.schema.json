@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tech-knowledge-tester.local/schemas/spot-the-bug.schema.json",
+  "title": "Spot the bug",
+  "description": "Select the line or lines containing the defect. Lines are numbered from 1.",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/envelope"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "spot-the-bug"
+    },
+    "content": {
+      "type": "object",
+      "properties": {
+        "language": {
+          "$ref": "common.schema.json#/$defs/language"
+        },
+        "code": {
+          "$ref": "common.schema.json#/$defs/codeText"
+        }
+      },
+      "required": [
+        "language",
+        "code"
+      ],
+      "additionalProperties": false
+    },
+    "answer": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "type",
+    "content",
+    "answer"
+  ],
+  "unevaluatedProperties": false,
+  "examples": [
+    {
+      "type": "spot-the-bug",
+      "prompt": "Which line throws an exception?",
+      "content": {
+        "language": "java",
+        "code": "int[] a = new int[3];\na[0] = 1;\na[3] = 4;"
+      },
+      "answer": {
+        "lines": [
+          3
+        ]
+      },
+      "explanation": "Valid indexes are 0 to 2."
+    }
+  ]
+}
