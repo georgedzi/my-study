@@ -28,9 +28,11 @@ Windows blocks scripts by default. `-ExecutionPolicy Bypass` allows this one run
 |---|---|---|
 | .NET SDK | 10.0.100 (any 10.0.x SDK) | Yes |
 | Node.js, which includes npm | 24.15.0 (22.22.3 or later 22.x, and 26.x, also work) | Yes |
+| SQL Server Express LocalDB | 2019 (15.0) | Yes |
 | Claude Code | Any | Only for generating tests, reading screenshots, proposing questions, and Claude's grading |
+| SQL Server Management Studio (SSMS) | Any | No; for browsing and backing up the database |
 
-You do not need to install SQLite or Angular. Both come with the project's packages.
+You do not need to install Angular. It comes with the project's packages.
 
 ## 2. Install what is missing
 
@@ -42,10 +44,17 @@ powershell -ExecutionPolicy Bypass -File scripts\check-prerequisites.ps1 -Instal
 
 It asks before each install. If you already use Node.js for other projects, read the warning before agreeing, because your current version will probably be replaced.
 
+LocalDB has no winget package, so `-Install` cannot install it. If you have Visual Studio with the **Data storage and processing** workload, you already have it. Otherwise:
+
+1. Download the SQL Server Express installer from <https://www.microsoft.com/en-us/sql-server/sql-server-downloads>.
+2. Run it, choose **Download Media**, select **LocalDB**, and download.
+3. Run the downloaded `SqlLocalDB.msi` with the default options.
+
 **If that does not work**, install these yourself with the default options:
 
 - .NET 10 SDK: <https://dotnet.microsoft.com/en-us/download/dotnet/10.0>. Choose **SDK**, not Runtime.
 - Node.js LTS: <https://nodejs.org/en/download>
+- SSMS, if you want it: `winget install --id Microsoft.SQLServerManagementStudio.22 --exact`, or <https://learn.microsoft.com/en-us/ssms/install/install>
 
 Then close PowerShell, open it again, return to the project folder, and repeat the check until it says `Ready`.
 
@@ -57,7 +66,7 @@ powershell -ExecutionPolicy Bypass -File scripts\start.ps1
 
 The first start downloads packages and builds the app, so it takes longer than later ones. When it is running, open <http://localhost:5123>. You should see the topics Angular and Java. Press `Ctrl+C` in PowerShell to stop the app.
 
-Your data is kept in `%LOCALAPPDATA%\TechKnowledgeTester`, separate from the project folder. To back it up, stop the app and copy that folder.
+Your questions, tests, and attempts are kept in the LocalDB database `TechKnowledgeTester` on `(localdb)\MSSQLLocalDB`. Uploaded files and backups are kept in `%LOCALAPPDATA%\TechKnowledgeTester`. Both are separate from the project folder. The app backs up the database to the `backups` folder there before each upgrade. To back it up yourself, connect SSMS to `(localdb)\MSSQLLocalDB`, right-click the database, and choose **Tasks** > **Back Up**; also copy the uploads folder.
 
 ## 4. Set up Claude (optional)
 
@@ -88,6 +97,7 @@ While `dev.ps1` is running, the API description is at <http://localhost:5123/ope
 | A tool was installed but is still reported missing | Open a new PowerShell window |
 | `winget` is not recognized | Use the manual links in step 2 |
 | Port 5123 is in use | Stop the other copy of the app; `start.ps1` says what is using the port |
+| The app cannot connect to `(localdb)\MSSQLLocalDB` | Run `SqlLocalDB start MSSQLLocalDB`, which also creates the instance if it is missing; if `SqlLocalDB` is not recognized, open a new PowerShell window or reinstall LocalDB |
 
 ## Validation scenarios
 
@@ -95,7 +105,7 @@ Run these in order. Each one proves part of the feature.
 
 | # | Do this | Expect | Covers |
 |---|---|---|---|
-| 1 | In a new PowerShell window, run `$env:Path = "$env:SystemRoot\System32;$env:SystemRoot\System32\WindowsPowerShell\v1.0"`, then the check from step 1. Close the window afterwards | Every required tool is missing, with install steps; nothing is changed | FR-038 to 041 |
+| 1 | In a new PowerShell window, run `$env:Path = "$env:SystemRoot\System32;$env:SystemRoot\System32\WindowsPowerShell\v1.0"`, then the check from step 1. Close the window afterwards | Every required tool is missing, with install steps, except LocalDB, which is found through the registry; nothing is changed | FR-038 to 041 |
 | 2 | Start a Java test with one question of each type; answer all, leaving the free-text ones for last | Formats suit each type; the score is right; free-text answers can be self-marked | Story 1, SC-002, SC-008 |
 | 3 | Answer half a test, stop the app and close the browser, then start both again | The attempt resumes with its answers and order intact | FR-020, SC-007 |
 | 4 | Ask for more questions of a type than exist | The available number is shown, and no test is created | Story 1 |

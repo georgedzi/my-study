@@ -1,0 +1,39 @@
+# Build output
+bin/
+obj/
+*.user
+*.suo
+.vs/
+
+# Built front end copied into the API (generated, research R11 and plan)
+backend/src/TechKnowledgeTester.Api/wwwroot/
+
+# Node and Angular
+node_modules/
+.angular/
+dist/
+coverage/
+*.log
+
+# Test results
+TestResults/
+frontend/test-results/
+frontend/playwright-report/
+
+# Local settings and secrets
+.env*
+.claude/settings.local.json
+
+# Editors and operating system
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store
+*.tmp
+*.swp
+
+# App data lives in LocalDB and %LOCALAPPDATA%\TechKnowledgeTester, outside the
+# project folder (research R11), so no database, backup, or upload files belong here.
+*.mdf
+*.ldf
+*.bak

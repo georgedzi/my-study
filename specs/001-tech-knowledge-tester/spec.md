@@ -18,6 +18,10 @@
 - Q: How does partial credit count? → A: Each question is worth 1 point. Matching and multi-blank fill-in-the-code questions earn fractions; all other types are all-or-nothing.
 - Q: What if the machine has none of the required tools installed? → A: The project includes a prerequisite check that works on a fresh machine. It reports what is missing or too old and either installs it with the user's consent or explains how to.
 
+### Session 2026-12-22
+
+- Q: Which database stores the questions and tests? → A: SQL Server Express LocalDB, replacing SQLite named in the original description, so the data can be browsed in SQL Server Management Studio. The prerequisite check requires LocalDB and lists SSMS as optional.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Take a test on a topic from saved questions (Priority: P1)
@@ -243,4 +247,4 @@ The user browses a topic's questions, filters them by type or source, edits or d
 - Code in questions is displayed and compared as text. The app does not run the learner's code.
 - Desktop browsers are the target; small-screen layouts are not a goal for the first version.
 - Setup is supported on Windows 10 and 11 for the first version. Other operating systems are out of scope.
-- The user's stated technology preferences (a .NET backend serving the browser front end, an Angular front end, and a SQLite database for questions and tests) are recorded here for the planning phase and do not shape the requirements above.
+- The user's stated technology preferences (a .NET backend serving the browser front end, an Angular front end, and a SQL Server Express LocalDB database for questions and tests; this replaced SQLite, named in the original description, on 2026-12-22) are recorded here for the planning phase and do not shape the requirements above.

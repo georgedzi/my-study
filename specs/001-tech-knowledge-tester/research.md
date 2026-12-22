@@ -8,7 +8,9 @@ Versions were checked on 2026-12-19. Runtime requirements come from the official
 |---|---|---|---|---|
 | .NET SDK | 10.0.100 (any 10.0.x SDK) | 10.0.405 | Yes | [Download](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) |
 | Node.js | 24.15.0 (also accepted: 22.22.3 or later 22.x, and 26.x) | 26.15.1 LTS | Yes | [Download](https://nodejs.org/en/download) |
+| SQL Server Express LocalDB | 2019 (15.0) | 2025 (17.0) | Yes | [LocalDB](https://learn.microsoft.com/en-us/sql/database-engine/configure-windows/sql-server-express-localdb) |
 | Claude Code | Any | – | No | [Setup](https://code.claude.com/docs/en/setup) |
+| SQL Server Management Studio | Any | 22.13.2 | No | [Install](https://learn.microsoft.com/en-us/ssms/install/install) |
 
 **Decision**: .NET 10 and Angular 22.
 
@@ -100,13 +102,13 @@ Versions were checked on 2026-12-19. Runtime requirements come from the official
 
 **Decision**: xUnit v3 (4.0.4) with `Microsoft.AspNetCore.Mvc.Testing` 10.0.x, Vitest for Angular, and Playwright (1.66.1) with the `msedge` channel.
 
-**Rationale**: Vitest is the default for new Angular projects ([testing guide](https://angular.dev/guide/testing)). Edge ships with Windows, so Playwright needs no browser download. Integration tests each use their own temporary SQLite file, because in-memory substitutes behave differently.
+**Rationale**: Vitest is the default for new Angular projects ([testing guide](https://angular.dev/guide/testing)). Edge ships with Windows, so Playwright needs no browser download. Integration tests run against real LocalDB databases, because in-memory substitutes behave differently. Each test class gets its own uniquely named database, created by the migrations and dropped afterwards; each test in the class starts from empty tables. Test databases left behind by an aborted run are dropped at the start of the next run. A database per test would be cleaner, but creating a SQL Server database takes about a second, too slow for hundreds of tests.
 
 ## R11. Where data lives
 
-**Decision**: `%LOCALAPPDATA%\TechKnowledgeTester\` holds `app.db` and `uploads\`. The `Data:Directory` setting overrides it. Migrations run at startup, after copying the database file if any are pending.
+**Decision**: The data lives in the LocalDB database `TechKnowledgeTester` on `(localdb)\MSSQLLocalDB`. The connection string `ConnectionStrings:App` overrides it. `%LOCALAPPDATA%\TechKnowledgeTester\` holds `uploads\` and `backups\`, and the `Data:Directory` setting overrides it. Migrations run at startup. If any are pending, the app first runs `BACKUP DATABASE` to `backups\TechKnowledgeTester-<UTC time>.bak`.
 
-**Rationale**: Replacing or re-downloading the project folder then cannot delete the user's questions.
+**Rationale**: Replacing or re-downloading the project folder then cannot delete the user's questions. The database files cannot be copied while LocalDB has them open, so a backup uses SQL Server's own command. LocalDB runs as the user, so it can write to the user's own folder.
 
 ## R12. Run commands
 
@@ -160,14 +162,30 @@ Versions were checked on 2026-12-19. Runtime requirements come from the official
 
 **Decision**:
 - Repositories never save. A business operation runs inside `IUnitOfWork`, which opens one transaction and saves once at the end.
-- An operation that changes a status opens the transaction before reading it. SQLite's provider takes the write lock at that point, so a second writer waits and then sees the new status.
+- An operation that changes a status opens the transaction before reading it, and the repository reads that row with `WITH (UPDLOCK, ROWLOCK)`. A second writer then waits and sees the new status. SQL Server's default isolation does not make readers wait, and serializable isolation would turn this clash into a deadlock instead.
 - Lists use untracked queries that select straight into summary types.
-- Dates use `DateTime` in UTC, set from an injected `TimeProvider`. SQLite cannot sort `DateTimeOffset` values through EF Core.
-- Migration tests apply all migrations to an empty file. From the second migration on, they also fill a database at the previous version, upgrade it, and check the data.
+- Dates use `DateTime` in UTC, stored as `datetime2` and set from an injected `TimeProvider`.
+- Migration tests apply all migrations to an empty database. From the second migration on, they also fill a database at the previous version, upgrade it, and check the data.
 
 **Rationale**: The user and Claude can write at the same time, for example when the user cancels a request while Claude submits to it.
 
 **Alternatives considered**: Version columns would detect a clash but then need retry handling. Waiting briefly for the lock is simpler, and unnoticeable with one user.
+
+## R19. Database engine
+
+Decided on 2026-12-22. This replaces SQLite, which the original description named.
+
+**Decision**: SQL Server Express LocalDB 2019 or later, through `Microsoft.EntityFrameworkCore.SqlServer` 10.0.x. The context calls `UseCompatibilityLevel(150)`, so EF Core emits only SQL that SQL Server 2019 understands. That level must match the minimum in the prerequisite check.
+
+**Rationale**: The user chose SQL Server so they can work with the data in SSMS. LocalDB is the free, on-demand edition for one user: it starts when the app connects, runs as the user, and needs no service or administrator rights after it is installed.
+
+**Consequences**:
+- LocalDB must be installed separately. winget has packages only for full SQL Server Express and Developer, which install a Windows service the app does not need, so the prerequisite check gives manual steps instead (see [prerequisites-script.md](./contracts/prerequisites-script.md)).
+- SQL Server refuses foreign keys that reach a table by more than one cascading path. Where that happens, the extra path uses `NO ACTION`, and the repository's delete removes or clears those rows itself in the same transaction (see [data-model.md](./data-model.md) "Rules enforced by the database").
+- Indexed text columns need a maximum length, because SQL Server cannot index `nvarchar(max)`.
+- EF Core already limits a unique index on a nullable column to non-null rows, as SQL Server otherwise allows only one null.
+
+**Alternatives considered**: SQLite needs no install, but cannot be opened in SSMS. Full SQL Server Express installs through winget, but runs a Windows service all the time. Developer edition is heavier still.
 
 ## R18. Front-end error handling and notifications
 

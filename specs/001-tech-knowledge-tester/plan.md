@@ -4,17 +4,17 @@
 
 ## Summary
 
-A single-user study app that runs on the user's own Windows machine. An Angular front end talks to an ASP.NET Core API that stores topics, questions, tests, and attempts in SQLite. Questions come from manual entry, rule-based imports, or Claude. The app never calls an AI service: it records requests, and Claude Code fulfils them through the same local API. One JSON Schema per question type is the contract for every route by which a question can enter the system.
+A single-user study app that runs on the user's own Windows machine. An Angular front end talks to an ASP.NET Core API that stores topics, questions, tests, and attempts in SQL Server Express LocalDB. Questions come from manual entry, rule-based imports, or Claude. The app never calls an AI service: it records requests, and Claude Code fulfils them through the same local API. One JSON Schema per question type is the contract for every route by which a question can enter the system.
 
 ## Technical Context
 
 **Language/Version**: C# on .NET 10 LTS (SDK 10.0.100 or later 10.0.x); TypeScript 6.0 on Node.js 24.15 or later (22.22.3+ and 26 also accepted); Windows PowerShell 5.1 for scripts
 
-**Primary Dependencies**: ASP.NET Core 10 with Microsoft.AspNetCore.OpenApi, EF Core 10 with SQLite, JsonSchema.Net 8.0.5, PdfPig, Open XML SDK, AngleSharp, Markdig; Angular 22 with SCSS, Angular CDK, highlight.js, CodeMirror 6. Versions and licences are in [research.md](./research.md).
+**Primary Dependencies**: ASP.NET Core 10 with Microsoft.AspNetCore.OpenApi, EF Core 10 with SQL Server, JsonSchema.Net 8.0.5, PdfPig, Open XML SDK, AngleSharp, Markdig; Angular 22 with SCSS, Angular CDK, highlight.js, CodeMirror 6. Versions and licences are in [research.md](./research.md).
 
-**Storage**: SQLite file plus an uploads folder, both under `%LOCALAPPDATA%\TechKnowledgeTester` (configurable)
+**Storage**: LocalDB database `TechKnowledgeTester` on `(localdb)\MSSQLLocalDB`; uploads and backups under `%LOCALAPPDATA%\TechKnowledgeTester` (both configurable; research R11, R19)
 
-**Testing**: xUnit v3 for unit, architecture, API integration, pipeline, and migration tests (real SQLite files); Vitest for Angular; Playwright using the installed Microsoft Edge for end-to-end tests
+**Testing**: xUnit v3 for unit, architecture, API integration, pipeline, and migration tests (real LocalDB databases); Vitest for Angular; Playwright using the installed Microsoft Edge for end-to-end tests
 
 **Target Platform**: Windows 10 and 11, current desktop browsers. Microsoft officially supports .NET 10 on Windows 10 only for LTSC and Enterprise editions; see research R2.
 
@@ -114,7 +114,7 @@ backend/
 └── tests/TechKnowledgeTester.Tests/
     ├── Architecture/                       # Checks the layer references
     ├── Unit/                               # Grading, scoring, schemas, parsing, services
-    ├── Integration/                        # API against a real SQLite file, through the real pipeline
+    ├── Integration/                        # API against a real LocalDB database, through the real pipeline
     │   ├── Pipeline/                       # One test class per pipeline step
     │   └── Migrations/                     # Empty database, and one with existing data
     └── Fixtures/                           # Sample documents, pages, and images

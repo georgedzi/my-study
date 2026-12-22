@@ -1,6 +1,6 @@
 # Data Model: Tech Knowledge Tester
 
-SQLite through EF Core. Ids are integers. Dates are stored in UTC. Enumerations are stored as text. Columns ending in `Json`, and `Body`, hold JSON text.
+SQL Server Express LocalDB through EF Core (research R19). Ids are integers. Dates are stored in UTC as `datetime2`. Enumerations are stored as text. Text is `nvarchar`, with the stated limit as its length, or `nvarchar(max)` where none is stated; indexed text columns always have a length. Columns ending in `Json`, and `Body`, hold JSON text in `nvarchar(max)`.
 
 ```text
 Topic ─┬─< Source ──< Question
@@ -16,7 +16,7 @@ Topic ─┬─< Source ──< Question
 |---|---|---|
 | Id | integer | |
 | Name | text | 1 to 100 characters, trimmed |
-| NameKey | text | Upper-cased name; **unique**, so "java" and "Java" clash (FR-002) |
+| NameKey | text | Upper-cased name, up to 100 characters; **unique**, so "java" and "Java" clash (FR-002) |
 | Description | text, optional | Up to 1,000 characters |
 | CreatedAt | date | |
 
@@ -199,5 +199,7 @@ These back up the checks in the Business layer. Each is set in the entity's conf
 | Question | | `TestQuestion.QuestionId`, `DraftQuestion.DuplicateOfId` |
 | Test | Its questions and attempts | `ClaudeRequest.TestId` |
 | Attempt | Its answers and `grade-answers` requests | |
+
+SQL Server refuses foreign keys that reach a table by more than one cascading path, such as `TestQuestion`, which is reached from Topic through both Test and Question. Where that happens, the extra path is `NO ACTION` in the database, and the repository's delete removes or clears those rows itself, in the same transaction, before deleting the parent. The table above describes the result either way, and the database rules tests check every row of it.
 
 Uploaded files are deleted after the transaction succeeds, so a failed delete never loses a file that is still in use.

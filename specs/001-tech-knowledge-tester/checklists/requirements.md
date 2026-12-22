@@ -32,6 +32,6 @@
 ## Notes
 
 - Validation passed on the first iteration.
-- The user named a technology stack (.NET backend, Angular front end, SQLite). It is recorded in one line in Assumptions so planning picks it up. Requirements, entities, and success criteria do not depend on it.
+- The user named a technology stack (.NET backend, Angular front end, SQLite, later changed to SQL Server Express LocalDB). It is recorded in one line in Assumptions so planning picks it up. Requirements, entities, and success criteria do not depend on it.
 - No [NEEDS CLARIFICATION] markers were needed. Open choices were settled with documented defaults (see Assumptions): the supported document formats and the size limits. Four further points were clarified on 2026-12-19 (see Clarifications): saved tests keep copies of their questions, Claude works through Claude Code requests, what works without Claude, and partial credit.
 - Items marked incomplete require spec updates before `/speckit-clarify` or `/speckit-plan`
