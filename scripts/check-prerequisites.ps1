@@ -31,10 +31,16 @@ $DotNetSdkMinimum = '10.0.100'
 $NodeMinimums = @('22.22.3', '24.15.0', '26.0.0')
 # SQL Server 2019. The app sets EF Core's compatibility level to match (research R19).
 $LocalDbMinimumMajor = 15
+# Visual Studio 2026. The .NET 10 SDK needs MSBuild 18, so Visual Studio 2022 cannot load the projects.
+$VisualStudioMinimumMajor = 18
 
 $DotNetWingetId = 'Microsoft.DotNet.SDK.10'
 $NodeWingetId = 'OpenJS.NodeJS.LTS'
 $SsmsWingetId = 'Microsoft.SQLServerManagementStudio.22'
+$VisualStudioWingetId = 'Microsoft.VisualStudio.Community'
+$VisualStudioDownloadUrl = 'https://visualstudio.microsoft.com/downloads/'
+$VisualStudioTooOldReason = 'Visual Studio 2022 cannot load .NET 10 projects. Visual Studio 2026 installs alongside it; VS Code with C# Dev Kit also works.'
+$VsWherePath = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
 $DotNetDownloadUrl = 'https://dotnet.microsoft.com/en-us/download/dotnet/10.0'
 $NodeDownloadUrl = 'https://nodejs.org/en/download'
 $LocalDbDownloadUrl = 'https://learn.microsoft.com/en-us/sql/database-engine/configure-windows/sql-server-express-localdb'
@@ -147,6 +153,15 @@ function Get-SsmsStatus($UninstallEntries) {
     return New-ToolStatus 'OK' 'unknown version'
 }
 
+function Get-VisualStudioStatus([string[]]$InstallationVersions) {
+    # Reads installation versions from vswhere, such as '17.14.36408.4'. The newest one counts.
+    $versions = @($InstallationVersions | ForEach-Object { ConvertTo-ParsedVersion $_ } | Where-Object { $_ } | Sort-Object Version)
+    if ($versions.Count -eq 0) { return New-ToolStatus 'MISSING' $null }
+    $newest = $versions[-1]
+    if ($newest.Version.Major -ge $VisualStudioMinimumMajor) { return New-ToolStatus 'OK' $newest.Text }
+    return New-ToolStatus 'TOO OLD' $newest.Text
+}
+
 function Get-NodeEnginesRange {
     # The "engines" value package.json must use.
     return (($NodeMinimums | ForEach-Object { "^$_" }) -join ' || ')
@@ -197,6 +212,17 @@ function Get-UninstallEntries {
         Select-Object DisplayName, DisplayVersion)
 }
 
+function Get-VisualStudioVersions {
+    # vswhere comes with the Visual Studio Installer, so it exists wherever Visual Studio does.
+    if (-not (Test-Path $VsWherePath)) { return @() }
+    try {
+        return @(& $VsWherePath -all -prerelease -products * -property installationVersion 2>$null)
+    }
+    catch {
+        return @()
+    }
+}
+
 function Get-RequiredTools {
     # dotnet --list-sdks is used because dotnet --version fails when global.json
     # asks for an SDK that is not installed.
@@ -215,17 +241,21 @@ function Get-RequiredTools {
 function Get-OptionalTools {
     $claude = Get-AnyVersionStatus ((Invoke-ToolCommand 'claude' @('--version')) | Select-Object -First 1)
     $ssms = Get-SsmsStatus (Get-UninstallEntries)
+    $visualStudio = Get-VisualStudioStatus (Get-VisualStudioVersions)
+    $visualStudioReason = if ($visualStudio.Status -eq 'TOO OLD') { $VisualStudioTooOldReason } else { $null }
     return @(
         (New-ToolEntry 'Claude Code' $claude 'used to generate tests and read screenshots' $null $ClaudeSetupUrl),
-        (New-ToolEntry 'SSMS' $ssms 'used to browse and back up the database' $SsmsWingetId $SsmsDownloadUrl)
+        (New-ToolEntry 'SSMS' $ssms 'used to browse and back up the database' $SsmsWingetId $SsmsDownloadUrl),
+        (New-ToolEntry 'Visual Studio' $visualStudio '2026 (18.0) or later, if you use it; VS Code also works' $VisualStudioWingetId $VisualStudioDownloadUrl $null $visualStudioReason)
     )
 }
 
-function New-ToolEntry($Name, $Result, $Need, $WingetId, $Url, $Hint) {
-    # Hint is shown for a tool that this script cannot install.
+function New-ToolEntry($Name, $Result, $Need, $WingetId, $Url, $Hint, $Reason) {
+    # Hint says how to install a tool that this script cannot install.
+    # Reason says why a tool that was found should still be changed.
     return [pscustomobject]@{
         Name = $Name; Status = $Result.Status; Found = $Result.Found
-        Need = $Need; WingetId = $WingetId; Url = $Url; Hint = $Hint
+        Need = $Need; WingetId = $WingetId; Url = $Url; Hint = $Hint; Reason = $Reason
     }
 }
 
@@ -239,7 +269,7 @@ function Write-ToolLine($Tool, [bool]$Optional) {
         Write-Host ("  {0}{1} found {2}" -f $label, $Tool.Name.PadRight(13), $Tool.Found)
         return
     }
-    if ($Optional) {
+    if ($Optional -and -not $Tool.Found) {
         Write-Host ("  {0}{1} {2}" -f $label, $Tool.Name.PadRight(13), $Tool.Need)
     }
     else {
@@ -248,6 +278,7 @@ function Write-ToolLine($Tool, [bool]$Optional) {
     }
     if ($Tool.Status -eq 'OK') { return }
     if ($Tool.WingetId) { Write-Host ("  {0}Install:  winget install --id {1} --exact" -f (' ' * 14), $Tool.WingetId) }
+    if ($Tool.Reason) { Write-Host ("  {0}Why:      {1}" -f (' ' * 14), $Tool.Reason) }
     if ($Tool.Hint) { Write-Host ("  {0}How:      {1}" -f (' ' * 14), $Tool.Hint) }
     Write-Host ("  {0}Manual:   {1}" -f (' ' * 14), $Tool.Url)
 }

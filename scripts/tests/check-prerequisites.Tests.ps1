@@ -151,6 +151,25 @@ Describe 'Get-SsmsStatus' {
     }
 }
 
+Describe 'Get-VisualStudioStatus' {
+    It 'reports only Visual Studio 2022 as too old, because it cannot load .NET 10 projects' {
+        $result = Get-VisualStudioStatus -InstallationVersions @('17.14.36408.4')
+        $result.Status | Should Be 'TOO OLD'
+        $result.Found | Should Be '17.14.36408'
+    }
+
+    It 'accepts Visual Studio 2026, also next to 2022' {
+        $result = Get-VisualStudioStatus -InstallationVersions @('17.14.36408.4', '18.13.2')
+        $result.Status | Should Be 'OK'
+        $result.Found | Should Be '18.13.2'
+    }
+
+    It 'reports no installation as missing' {
+        (Get-VisualStudioStatus -InstallationVersions @()).Status | Should Be 'MISSING'
+        (Get-VisualStudioStatus -InstallationVersions $null).Status | Should Be 'MISSING'
+    }
+}
+
 Describe 'Get-WindowsSupport' {
     It 'accepts Windows 11 without a notice' {
         $result = Get-WindowsSupport -Major 10 -Build 26100 -EditionId 'Core'
