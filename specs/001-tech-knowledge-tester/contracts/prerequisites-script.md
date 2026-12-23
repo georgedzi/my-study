@@ -34,6 +34,9 @@ powershell -ExecutionPolicy Bypass -File scripts\check-prerequisites.ps1 -Instal
 | SQL Server Express LocalDB | Yes | 2019 (15.0) | Key names under `HKLM:\SOFTWARE\Microsoft\Microsoft SQL Server Local DB\Installed Versions` | None; manual steps and link |
 | Claude Code | No | Any | `claude --version` | None; link only |
 | SQL Server Management Studio (SSMS) | No | Any | Windows uninstall entries named `SQL Server Management Studio`, ignoring language packs | `Microsoft.SQLServerManagementStudio.22` |
+| Visual Studio | No | 2026 (18.0) | `vswhere.exe -all -prerelease -products * -property installationVersion`; the newest counts | `Microsoft.VisualStudio.Community` |
+
+- Visual Studio is not needed; VS Code with C# Dev Kit also works. It is checked because Visual Studio 2022 (17.x) cannot load the projects: the .NET 10 SDK needs MSBuild 18, and Visual Studio 2022 reports every project as "The SDK 'Microsoft.NET.Sdk' specified could not be found". When only an older version is found, the report says so and notes that Visual Studio 2026 installs alongside it.
 
 - LocalDB is read from the registry rather than by running `SqlLocalDB.exe`, so a PATH that has not been refreshed since the install does not hide it. winget has no LocalDB-only package, so the report and `-Install` show the manual steps instead: run the SQL Server Express installer, choose **Download Media**, then **LocalDB**, and run `SqlLocalDB.msi`. The LocalDB minimum must match the compatibility level the app gives EF Core (research R19).
 - SSMS is not needed to run the app. It is listed so the user can browse and back up the database.

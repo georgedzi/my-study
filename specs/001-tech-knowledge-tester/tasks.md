@@ -38,7 +38,7 @@ Each phase ends with a checkpoint task that runs these from the repository root 
 
 ```powershell
 dotnet build backend -warnaserror
-dotnet test backend
+dotnet test --solution backend/TechKnowledgeTester.slnx
 npm.cmd --prefix frontend run lint
 npm.cmd --prefix frontend test
 npm.cmd --prefix frontend run e2e
@@ -75,12 +75,12 @@ Until a command's project exists, the checkpoint skips it.
 
 ### Backend solution and quality rules
 
-- [ ] T010 Create backend/TechKnowledgeTester.slnx with the four projects under backend/src/ and backend/tests/TechKnowledgeTester.Tests/, all targeting net10.0, with project references exactly as in the constitution's Principle I table (plan "Project Structure", research R13)
-- [ ] T011 Create backend/Directory.Build.props: nullable on, warnings as errors, implicit usings, latest analysis level, code style enforced in the build, and `RestorePackagesWithLockFile` so each project has a committed packages.lock.json (constitution Technology Standards and Security)
-- [ ] T012 [P] Create .editorconfig at the repository root with C# style and naming rules reported as build warnings, and indentation that matches Prettier for front-end files (constitution Development Workflow)
-- [ ] T013 Add packages: Microsoft.EntityFrameworkCore.SqlServer and .Design 10.0.x to Data, JsonSchema.Net exactly 8.0.5 to Business, Microsoft.AspNetCore.OpenApi 10.0.x to Api, and xunit.v3 with Microsoft.AspNetCore.Mvc.Testing 10.0.x to Tests; add a local tool manifest backend/.config/dotnet-tools.json for dotnet-ef 10.0.x (research R1, R4, R10, R16, R19)
-- [ ] T014 [P] Write layer tests in Tests/Architecture/LayerReferenceTests.cs: project references match Principle I; only Data uses EF Core; Api uses the Data namespace only in Api/Startup/; Models references nothing; no type in Api/Contracts/ exposes a type from Models/Entities/ (Principle I, VI; research R13)
-- [ ] T016 [P] Write convention tests in Tests/Architecture/ConventionTests.cs: one public type per file, named after the file (Principle VII); public async methods on Business and Data interfaces accept a CancellationToken (constitution Technology Standards); repository interfaces expose no `IQueryable` (Principle X)
+- [X] T010 Create backend/TechKnowledgeTester.slnx with the four projects under backend/src/ and backend/tests/TechKnowledgeTester.Tests/, all targeting net10.0, with project references exactly as in the constitution's Principle I table (plan "Project Structure", research R13)
+- [X] T011 Create backend/Directory.Build.props: nullable on, warnings as errors, implicit usings, latest analysis level, code style enforced in the build, and `RestorePackagesWithLockFile` so each project has a committed packages.lock.json (constitution Technology Standards and Security)
+- [X] T012 [P] Create .editorconfig at the repository root with C# style and naming rules reported as build warnings, and indentation that matches Prettier for front-end files (constitution Development Workflow)
+- [X] T013 Add packages: Microsoft.EntityFrameworkCore.SqlServer and .Design 10.0.x to Data, JsonSchema.Net exactly 8.0.5 to Business, Microsoft.AspNetCore.OpenApi 10.0.x to Api, and xunit.v3 with Microsoft.AspNetCore.Mvc.Testing 10.0.x to Tests, run on Microsoft Testing Platform as global.json selects; add a local tool manifest backend/.config/dotnet-tools.json for dotnet-ef 10.0.x (research R1, R4, R10, R16, R19)
+- [X] T014 [P] Write layer tests in Tests/Architecture/LayerReferenceTests.cs: project references match Principle I; only Data uses EF Core; Api uses the Data namespace only in Api/Startup/; Models references nothing; no type in Api/Contracts/ exposes a type from Models/Entities/ (Principle I, VI; research R13)
+- [X] T016 [P] Write convention tests in Tests/Architecture/ConventionTests.cs: one public type per file, named after the file (Principle VII); public async methods on Business and Data interfaces accept a CancellationToken (constitution Technology Standards); repository interfaces expose no `IQueryable` (Principle X)
 
 ### Models layer
 

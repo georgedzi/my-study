@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/TechKnowledgeTester.Api/TechKnowledgeTester.Api.csproj" />
+    <Project Path="src/TechKnowledgeTester.Business/TechKnowledgeTester.Business.csproj" />
+    <Project Path="src/TechKnowledgeTester.Data/TechKnowledgeTester.Data.csproj" />
+    <Project Path="src/TechKnowledgeTester.Models/TechKnowledgeTester.Models.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/TechKnowledgeTester.Tests/TechKnowledgeTester.Tests.csproj" />
+  </Folder>
+</Solution>

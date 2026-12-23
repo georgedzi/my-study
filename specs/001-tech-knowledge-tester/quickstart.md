@@ -31,6 +31,7 @@ Windows blocks scripts by default. `-ExecutionPolicy Bypass` allows this one run
 | SQL Server Express LocalDB | 2019 (15.0) | Yes |
 | Claude Code | Any | Only for generating tests, reading screenshots, proposing questions, and Claude's grading |
 | SQL Server Management Studio (SSMS) | Any | No; for browsing and backing up the database |
+| Visual Studio | 2026 (18.0) | No; only if you open the code in it. Visual Studio 2022 cannot load .NET 10 projects. VS Code with C# Dev Kit also works |
 
 You do not need to install Angular. It comes with the project's packages.
 
@@ -81,7 +82,7 @@ Material in a request is sent to Claude when it is processed.
 | Task | Command, from the project folder |
 |---|---|
 | Run with live reload, at <http://localhost:4200> | `powershell -ExecutionPolicy Bypass -File scripts\dev.ps1` |
-| Backend tests | `dotnet test backend` |
+| Backend tests | `dotnet test --solution backend\TechKnowledgeTester.slnx` |
 | Front-end tests | `npm.cmd --prefix frontend test` |
 | End-to-end tests, in Microsoft Edge | `npm.cmd --prefix frontend run e2e` |
 
@@ -96,6 +97,7 @@ While `dev.ps1` is running, the API description is at <http://localhost:5123/ope
 | "running scripts is disabled on this system" | Use the full command with `-ExecutionPolicy Bypass` |
 | A tool was installed but is still reported missing | Open a new PowerShell window |
 | `winget` is not recognized | Use the manual links in step 2 |
+| Visual Studio shows "The SDK 'Microsoft.NET.Sdk' specified could not be found" for every project | You are using Visual Studio 2022, which cannot load .NET 10 projects. Install Visual Studio 2026, or use VS Code with C# Dev Kit |
 | Port 5123 is in use | Stop the other copy of the app; `start.ps1` says what is using the port |
 | The app cannot connect to `(localdb)\MSSQLLocalDB` | Run `SqlLocalDB start MSSQLLocalDB`, which also creates the instance if it is missing; if `SqlLocalDB` is not recognized, open a new PowerShell window or reinstall LocalDB |
 

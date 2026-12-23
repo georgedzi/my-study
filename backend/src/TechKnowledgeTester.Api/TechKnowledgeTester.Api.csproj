@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!-- Api references Data only to register its services at startup (constitution Principle I). -->
+  <ItemGroup>
+    <ProjectReference Include="..\TechKnowledgeTester.Business\TechKnowledgeTester.Business.csproj" />
+    <ProjectReference Include="..\TechKnowledgeTester.Data\TechKnowledgeTester.Data.csproj" />
+    <ProjectReference Include="..\TechKnowledgeTester.Models\TechKnowledgeTester.Models.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.16" />
+  </ItemGroup>
+
+</Project>

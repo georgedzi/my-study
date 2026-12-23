@@ -100,7 +100,7 @@ Versions were checked on 2026-12-19. Runtime requirements come from the official
 
 ## R10. Testing tools
 
-**Decision**: xUnit v3 (4.0.4) with `Microsoft.AspNetCore.Mvc.Testing` 10.0.x, Vitest for Angular, and Playwright (1.66.1) with the `msedge` channel.
+**Decision**: xUnit v3 (4.0.4) with `Microsoft.AspNetCore.Mvc.Testing` 10.0.x, run on Microsoft Testing Platform (selected in `global.json`, because the .NET 10 SDK no longer runs xUnit v3 4.x through VSTest), Vitest for Angular, and Playwright (1.66.1) with the `msedge` channel.
 
 **Rationale**: Vitest is the default for new Angular projects ([testing guide](https://angular.dev/guide/testing)). Edge ships with Windows, so Playwright needs no browser download. Integration tests run against real LocalDB databases, because in-memory substitutes behave differently. Each test class gets its own uniquely named database, created by the migrations and dropped afterwards; each test in the class starts from empty tables. Test databases left behind by an aborted run are dropped at the start of the next run. A database per test would be cleaner, but creating a SQL Server database takes about a second, too slow for hundreds of tests.
 
