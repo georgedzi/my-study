@@ -30,7 +30,7 @@ A single-user study app that runs on the user's own Windows machine. An Angular 
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-Checked against [constitution 1.1.0](../../.specify/memory/constitution.md). The plan was revised to comply with the rules added in that version.
+Checked against [constitution 1.2.0](../../.specify/memory/constitution.md). The plan was revised to comply with the rules added in 1.1.0. Version 1.2.0 replaced the fixed line limits in Principle IV with splitting by responsibility, which needs no change to the design.
 
 | Principle | Before research | After design | How the design complies |
 |---|---|---|---|
@@ -195,7 +195,7 @@ Defined once in `UseRequestPipeline()`. Reasons and settings are in [research.md
 ## Build Order
 
 1. **Prerequisites**: `check-prerequisites.ps1`, `global.json`, and `engines`. The script must work before anything else exists in the repository.
-2. **Foundation**: the four backend projects with their registration methods and the architecture test; the request pipeline with its tests, the problem format, and OpenAPI; the Angular project with SCSS variables, app shell, `core/` services, and first shared components; lint and formatting rules, including file size limits, and bundle budgets; database, unit of work, and migrations with their tests; the ten schemas with their validator; and the two run scripts.
+2. **Foundation**: the four backend projects with their registration methods and the architecture test; the request pipeline with its tests, the problem format, and OpenAPI; the Angular project with SCSS variables, app shell, `core/` services, and first shared components; lint and formatting rules, and bundle budgets; database, unit of work, and migrations with their tests; the ten schemas with their validator; and the two run scripts.
 3. **User Story 1**: starter questions for Angular and Java covering all ten types, building a test from the bank, taking it, grading, results, and resume. Self-marking is included here. This is the first usable version.
 4. **User Story 2, without Claude**: text, document, and web page imports with the review step.
 5. **User Story 3**: Claude requests, the Claude endpoints, the skill, and test generation. Then screenshots, proposed questions, and Claude grading, which complete the Claude-dependent parts of Stories 1 and 2.

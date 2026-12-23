@@ -7,7 +7,7 @@ description: "Task list for the Tech Knowledge Tester"
 
 **Input**: Design documents from `specs/001-tech-knowledge-tester/`
 
-**Prerequisites**: [plan.md](./plan.md), [spec.md](./spec.md), [research.md](./research.md), [data-model.md](./data-model.md), [contracts/](./contracts/), [quickstart.md](./quickstart.md), and [constitution 1.1.0](../../.specify/memory/constitution.md)
+**Prerequisites**: [plan.md](./plan.md), [spec.md](./spec.md), [research.md](./research.md), [data-model.md](./data-model.md), [contracts/](./contracts/), [quickstart.md](./quickstart.md), and [constitution 1.2.0](../../.specify/memory/constitution.md)
 
 **Tests**: Required by constitution Principle VI. Every phase has test tasks, listed before the code they cover. Write each test first and see it fail before writing the code.
 
@@ -80,7 +80,6 @@ Until a command's project exists, the checkpoint skips it.
 - [ ] T012 [P] Create .editorconfig at the repository root with C# style and naming rules reported as build warnings, and indentation that matches Prettier for front-end files (constitution Development Workflow)
 - [ ] T013 Add packages: Microsoft.EntityFrameworkCore.SqlServer and .Design 10.0.x to Data, JsonSchema.Net exactly 8.0.5 to Business, Microsoft.AspNetCore.OpenApi 10.0.x to Api, and xunit.v3 with Microsoft.AspNetCore.Mvc.Testing 10.0.x to Tests; add a local tool manifest backend/.config/dotnet-tools.json for dotnet-ef 10.0.x (research R1, R4, R10, R16, R19)
 - [ ] T014 [P] Write layer tests in Tests/Architecture/LayerReferenceTests.cs: project references match Principle I; only Data uses EF Core; Api uses the Data namespace only in Api/Startup/; Models references nothing; no type in Api/Contracts/ exposes a type from Models/Entities/ (Principle I, VI; research R13)
-- [ ] T015 [P] Write size tests in Tests/Architecture/FileSizeTests.cs: C# classes at most 300 lines and methods at most 40, not counting blank lines, tests, or generated migrations (Principle IV). The plan names no tool for this; see report gap G1
 - [ ] T016 [P] Write convention tests in Tests/Architecture/ConventionTests.cs: one public type per file, named after the file (Principle VII); public async methods on Business and Data interfaces accept a CancellationToken (constitution Technology Standards); repository interfaces expose no `IQueryable` (Principle X)
 
 ### Models layer
@@ -162,10 +161,9 @@ Until a command's project exists, the checkpoint skips it.
 
 - [ ] T080 Generate an Angular 22 workspace with SCSS, routing, strict mode, and Vitest in a temporary folder using `npx @angular/cli@22`, then merge it into frontend/, keeping "engines" and adding the CLI as a local dev dependency; commit frontend/package-lock.json (research R1, R10, R14)
 - [ ] T081 Configure frontend/angular.json and frontend/tsconfig.json: build output to Api/wwwroot; a production budget that fails above 1 MB initial size; critical CSS inlining off; strict TypeScript and strict templates; and frontend/proxy.conf.json sending `/api` to port 5123 (research R15, R18; constitution Front end)
-- [ ] T082 Create frontend/eslint.config.js with angular-eslint: no `any`; OnPush change detection; no inline templates or styles; functions at most 40 lines; component classes at most 200; no import from inside another feature; no `HttpClient` in components or pages (Principles II, III, IV; research R14)
+- [ ] T082 Create frontend/eslint.config.js with angular-eslint: no `any`; OnPush change detection; no inline templates or styles; no import from inside another feature; no `HttpClient` in components or pages (Principles II, III, IV; research R14)
 - [ ] T083 [P] Create frontend/.stylelintrc.json: nesting at most 3 levels; no `!important`, `::ng-deep`, or `@import`; no literal colours, spacing, type sizes, or radii outside src/styles/ (Principle V, research R14)
 - [ ] T084 [P] Create frontend/.prettierrc (research R14)
-- [ ] T085 Create frontend/tools/check-file-sizes.mjs, which fails when a component template exceeds 120 lines or a style file exceeds 150, not counting blank lines, and run it from the `lint` script in frontend/package.json (Principle IV). See report gap G1
 - [ ] T086 Create frontend/src/styles/_variables.scss, _mixins.scss, _base.scss, and main.scss with colours that meet WCAG 2.2 AA contrast, spacing, type sizes, radii, shadows, breakpoints, and a visible focus style (Principle V; constitution Front end)
 
 ### Front-end core services and shared components
@@ -312,7 +310,7 @@ Until a command's project exists, the checkpoint skips it.
 - [ ] T191 [P] [US2] Create Business/Imports/IExtractor.cs, PlainTextExtractor.cs, and MarkdownExtractor.cs (import-format.md "From source to text")
 - [ ] T192 [P] [US2] Create Business/Imports/DocxExtractor.cs and PdfExtractor.cs (import-format.md, research R5)
 - [ ] T193 [P] [US2] Create Business/Imports/WebAddressGuard.cs and Business/Imports/WebPageExtractor.cs, using a named client from the HTTP client factory with the address check in its connection handler, registered in BusinessServiceRegistration.cs (research R6; constitution Technology Standards)
-- [ ] T194 [US2] Create the shared parser in Business/Imports/: QuestionBlockSplitter.cs, TypeDetector.cs, and AnswerReader.cs, each under the size limits, combined by QuestionParser.cs (import-format.md, research R5)
+- [ ] T194 [US2] Create the shared parser in Business/Imports/: QuestionBlockSplitter.cs, TypeDetector.cs, and AnswerReader.cs, each with one job, combined by QuestionParser.cs (import-format.md, research R5)
 - [ ] T195 [P] [US2] Create Business/Imports/DuplicateDetector.cs (data-model.md "Question" Duplicates)
 - [ ] T196 [P] [US2] Create Business/Imports/UploadValidator.cs (spec "Assumptions")
 - [ ] T197 [US2] Create Business/Imports/ImportService.cs for submitting material, and Business/Imports/ImportReviewService.cs for editing drafts, changing their type, discarding, accepting, and ending the import (api.md "Imports", data-model.md Import.Status, Import.CompletedAt, and "DraftQuestion"; FR-008, FR-011)
@@ -551,7 +549,7 @@ Each checkpoint leaves a version that builds, passes its tests, and can be revie
 | I. Layered backend | Four projects and layer tests in Phase 2; endpoints call one service; one class per kind for graders, extractors, rules, and Claude request handlers; `Program.cs` only calls extension methods |
 | II. Dependency injection | One registration method per layer; graders and handlers injected by type; clock and random source injected; components use API services only, enforced by lint |
 | III. Feature modules | One lazy-loaded folder per feature; cross-feature imports blocked by lint; start-options placed in `shared/` because two features use it |
-| IV. Small components | Every component is a folder of four files; size limits enforced by lint and tests; typed reactive forms with field-errors |
+| IV. Small components | Every component is a folder of four files; code split by responsibility, checked in review rather than by line limits; typed reactive forms with field-errors |
 | V. SCSS | Variables and mixins in Phase 2; Stylelint blocks literals, deep nesting, `::ng-deep`, `!important`, and `@import` |
 | VI. Tests | Test tasks come before code in every phase, covering unit, integration with real LocalDB, pipeline, migration, architecture, component, and end-to-end tests |
 | VII. Simplicity | Packages are added in the phase that first needs them; no mediator, mapping library, or state library; polish removes unused code |

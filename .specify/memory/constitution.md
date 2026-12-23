@@ -1,3 +1,15 @@
+<!--
+Sync Impact Report (remove before committing)
+- Version: 1.1.0 -> 1.2.0
+- Modified: IV. Small, Reusable Components: the size-limit table (template 120, styles 150,
+  component class 200, C# class 300, method 40) is replaced by a split-by-responsibility rule
+  with no fixed line counts; rationale rewritten to the owner's intent.
+- Modified: Development Workflow and Quality Gates: lint no longer covers "file size limits".
+- Added sections: none. Removed sections: none.
+- Follow-up (outside this command): specs/001-tech-knowledge-tester/tasks.md T015 and T085, gap G1,
+  T194 "each under the size limits", the Principle IV row of the constitution coverage table, and
+  plan.md's Constitution Check, which still refer to the removed limits.
+-->
 # Tech Knowledge Tester Constitution
 
 ## Core Principles
@@ -61,17 +73,14 @@ server or a database.
 - Logic MUST NOT live in templates beyond simple conditions, loops, and calls to pipes or signals.
 - Inputs and outputs MUST be typed. A component MUST NOT change an object it received as an input.
 - Forms MUST be typed reactive forms, with one shared component for showing field errors.
-- Size limits, not counting blank lines, tests, or generated files:
+- Code MUST be split into components, classes, and files by responsibility. No single `.html`,
+  `.ts`, `.scss`, or C# file may hold a whole page, feature, or layer.
+- There are no fixed line limits. A file or method that has grown hard to read is a reason to split
+  it during review, not a build failure.
 
-| File | Maximum lines |
-|---|---|
-| Component template (`.html`) | 120 |
-| Component styles (`.scss`) | 150 |
-| Component class (`.ts`) | 200 |
-| C# class | 300 |
-| Any method or function | 40 |
-
-**Rationale**: The user wants to open and review individual components, never one very large file.
+**Rationale**: The owner wants to open and review the app one piece at a time, never as one very
+large file. Splitting by responsibility achieves that; fixed line counts would force splits that
+make the code harder to follow.
 
 ### V. Consistent Styling with SCSS
 
@@ -238,7 +247,7 @@ The front end has the same need for one place per concern. These MUST live in `c
 - Work MUST be delivered in small slices, each of which builds, passes its tests, and can be
   reviewed by itself.
 - Formatting and lint rules MUST be defined in the repository (`.editorconfig`, ESLint, Prettier,
-  Stylelint) and cover the rules above that tools can check, including file size limits.
+  Stylelint) and cover the rules above that tools can check.
 - A task is done only when the build has no warnings, lint and tests pass, and any affected document
   is updated.
 - Commit messages MUST say what changed and why.
@@ -255,4 +264,4 @@ The front end has the same need for one place per concern. These MUST live in `c
 - **Versioning**: MAJOR for removing or redefining a principle, MINOR for adding or materially
   expanding one, PATCH for wording.
 
-**Version**: 1.1.0 | **Ratified**: 2026-12-19 | **Last Amended**: 2026-12-19
+**Version**: 1.2.0 | **Ratified**: 2026-12-19 | **Last Amended**: 2026-12-23
