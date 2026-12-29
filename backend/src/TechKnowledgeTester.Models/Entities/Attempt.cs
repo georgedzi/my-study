@@ -30,4 +30,6 @@ public sealed class Attempt
 
     /// <summary>Set on submission or abandonment.</summary>
     public DateTime? EndedAt { get; set; }
+
+    public List<AttemptAnswer> Answers { get; } = [];
 }

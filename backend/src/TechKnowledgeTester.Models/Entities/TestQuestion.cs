@@ -25,4 +25,6 @@ public sealed class TestQuestion
     public string? Explanation { get; set; }
 
     public Difficulty? Difficulty { get; set; }
+
+    public Question? Question { get; set; }
 }

@@ -14,4 +14,6 @@ public sealed class Test
     public required TestOrigin Origin { get; set; }
 
     public required DateTime CreatedAt { get; set; }
+
+    public List<TestQuestion> Questions { get; } = [];
 }

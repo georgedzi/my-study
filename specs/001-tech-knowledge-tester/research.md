@@ -106,7 +106,7 @@ Versions were checked on 2026-12-19. Runtime requirements come from the official
 
 ## R11. Where data lives
 
-**Decision**: The data lives in the LocalDB database `TechKnowledgeTester` on `(localdb)\MSSQLLocalDB`. The connection string `ConnectionStrings:App` overrides it. `%LOCALAPPDATA%\TechKnowledgeTester\` holds `uploads\` and `backups\`, and the `Data:Directory` setting overrides it. Migrations run at startup. If any are pending, the app first runs `BACKUP DATABASE` to `backups\TechKnowledgeTester-<UTC time>.bak`.
+**Decision**: The data lives in the LocalDB database `TechKnowledgeTester` on `(localdb)\MSSQLLocalDB`. The connection string `ConnectionStrings:App` overrides it. `%LOCALAPPDATA%\TechKnowledgeTester\` holds `uploads\` and `backups\`, and the `Data:Directory` setting overrides it. Migrations run at startup. If any are pending, the app first runs `BACKUP DATABASE` to `backups\TechKnowledgeTester-<UTC time>.bak`. A database that does not exist yet is created without a backup.
 
 **Rationale**: Replacing or re-downloading the project folder then cannot delete the user's questions. The database files cannot be copied while LocalDB has them open, so a backup uses SQL Server's own command. LocalDB runs as the user, so it can write to the user's own folder.
 

@@ -51,7 +51,7 @@ Each topic has one shared `manual` source. Each completed generation request has
 | Explanation | text, optional | |
 | Difficulty | text, optional | `easy`, `medium`, `hard` |
 | AiGenerated | boolean | True when Claude wrote it (FR-017); false when Claude only read it from a screenshot |
-| Fingerprint | text | Hash of type, normalized prompt, and code; used for duplicates |
+| Fingerprint | text | Hash of type, normalized prompt, and code, up to 64 characters; used for duplicates |
 | CreatedAt, UpdatedAt | date | |
 
 Type names: `multiple-choice`, `fill-in-code`, `multiple-select`, `true-false`, `predict-output`, `spot-the-bug`, `order-code`, `matching`, `short-answer`, `fix-code`. Their shapes are in [contracts/question-types](./contracts/question-types/).
@@ -146,7 +146,7 @@ A question that is not in the bank yet.
 | ImportId | integer, optional | Set for questions under review |
 | RequestId | integer, optional | Set when Claude submitted it |
 | SourceId | integer, optional | Set for imports |
-| Type, Prompt, Body, Explanation, Difficulty | | May be incomplete for imports |
+| Type, Prompt, Body, Explanation, Difficulty | | May be incomplete for imports. Prompt has no length limit here, so one that is too long is kept and reported in `ProblemsJson` |
 | AiGenerated | boolean | |
 | ProblemsJson | JSON | What must be fixed before it can be accepted |
 | DuplicateOfId | integer, optional | Likely duplicate in the bank |

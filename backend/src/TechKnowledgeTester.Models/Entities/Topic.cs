@@ -13,4 +13,8 @@ public sealed class Topic
     public string? Description { get; set; }
 
     public required DateTime CreatedAt { get; set; }
+
+    public List<Source> Sources { get; } = [];
+
+    public List<Question> Questions { get; } = [];
 }

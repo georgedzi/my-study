@@ -15,4 +15,8 @@ public sealed class Import
 
     /// <summary>Empty while the import is under review.</summary>
     public DateTime? CompletedAt { get; set; }
+
+    public List<Source> Sources { get; } = [];
+
+    public List<DraftQuestion> Drafts { get; } = [];
 }

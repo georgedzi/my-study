@@ -35,4 +35,6 @@ public sealed class DraftQuestion
 
     /// <summary>Likely duplicate in the bank.</summary>
     public int? DuplicateOfId { get; set; }
+
+    public Source? Source { get; set; }
 }

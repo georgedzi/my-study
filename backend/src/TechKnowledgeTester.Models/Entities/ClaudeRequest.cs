@@ -31,4 +31,8 @@ public sealed class ClaudeRequest
     public required DateTime CreatedAt { get; set; }
 
     public DateTime? EndedAt { get; set; }
+
+    public Import? Import { get; set; }
+
+    public Test? Test { get; set; }
 }

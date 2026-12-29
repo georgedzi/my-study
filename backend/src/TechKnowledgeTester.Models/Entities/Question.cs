@@ -31,4 +31,6 @@ public sealed class Question
     public required DateTime CreatedAt { get; set; }
 
     public required DateTime UpdatedAt { get; set; }
+
+    public Source? Source { get; set; }
 }
