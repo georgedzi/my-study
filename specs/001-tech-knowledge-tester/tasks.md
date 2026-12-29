@@ -84,20 +84,20 @@ Until a command's project exists, the checkpoint skips it.
 
 ### Models layer
 
-- [ ] T017 [P] Create the enumerations in Models/Enums/, one file each, with the text values defined for data-model.md Question.Type, Question.Difficulty, Source.Kind, Source.Status, Test.Origin, Attempt.Status, AttemptAnswer.GradedBy, Import.Status, ClaudeRequest.Kind, and ClaudeRequest.Status
-- [ ] T018 [P] Create Models/Entities/Topic.cs, Source.cs, and Question.cs with the fields in data-model.md "Topic", "Source", and "Question"
-- [ ] T019 [P] Create Models/Entities/Test.cs, TestQuestion.cs, Attempt.cs, and AttemptAnswer.cs with the fields in data-model.md "Test", "TestQuestion", "Attempt", and "AttemptAnswer"
-- [ ] T020 [P] Create Models/Entities/Import.cs, DraftQuestion.cs, and ClaudeRequest.cs with the fields in data-model.md "Import", "DraftQuestion", and "ClaudeRequest"
-- [ ] T021 [P] Create Models/QuestionBodies/MultipleChoice/ with content, answer, and response records matching contracts/question-types/multiple-choice.schema.json and the response shape in grading.md "Responses and grading"
-- [ ] T022 [P] Create Models/QuestionBodies/MultipleSelect/ the same way, from multiple-select.schema.json and grading.md
-- [ ] T023 [P] Create Models/QuestionBodies/TrueFalse/ the same way, from true-false.schema.json and grading.md
-- [ ] T024 [P] Create Models/QuestionBodies/FillInCode/ the same way, from fill-in-code.schema.json and grading.md
-- [ ] T025 [P] Create Models/QuestionBodies/PredictOutput/ the same way, from predict-output.schema.json and grading.md
-- [ ] T026 [P] Create Models/QuestionBodies/SpotTheBug/ the same way, from spot-the-bug.schema.json and grading.md
-- [ ] T027 [P] Create Models/QuestionBodies/OrderCode/ the same way, from order-code.schema.json and grading.md
-- [ ] T028 [P] Create Models/QuestionBodies/Matching/ the same way, from matching.schema.json and grading.md
-- [ ] T029 [P] Create Models/QuestionBodies/ShortAnswer/ the same way, from short-answer.schema.json and grading.md
-- [ ] T030 [P] Create Models/QuestionBodies/FixCode/ the same way, from fix-code.schema.json and grading.md
+- [X] T017 [P] Create the enumerations in Models/Enums/, one file each, with the text values defined for data-model.md Question.Type, Question.Difficulty, Source.Kind, Source.Status, Test.Origin, Attempt.Status, AttemptAnswer.GradedBy, Import.Status, ClaudeRequest.Kind, and ClaudeRequest.Status
+- [X] T018 [P] Create Models/Entities/Topic.cs, Source.cs, and Question.cs with the fields in data-model.md "Topic", "Source", and "Question"
+- [X] T019 [P] Create Models/Entities/Test.cs, TestQuestion.cs, Attempt.cs, and AttemptAnswer.cs with the fields in data-model.md "Test", "TestQuestion", "Attempt", and "AttemptAnswer"
+- [X] T020 [P] Create Models/Entities/Import.cs, DraftQuestion.cs, and ClaudeRequest.cs with the fields in data-model.md "Import", "DraftQuestion", and "ClaudeRequest"
+- [X] T021 [P] Create Models/QuestionBodies/MultipleChoice/ with content, answer, and response records matching contracts/question-types/multiple-choice.schema.json and the response shape in grading.md "Responses and grading"
+- [X] T022 [P] Create Models/QuestionBodies/MultipleSelect/ the same way, from multiple-select.schema.json and grading.md
+- [X] T023 [P] Create Models/QuestionBodies/TrueFalse/ the same way, from true-false.schema.json and grading.md
+- [X] T024 [P] Create Models/QuestionBodies/FillInCode/ the same way, from fill-in-code.schema.json and grading.md
+- [X] T025 [P] Create Models/QuestionBodies/PredictOutput/ the same way, from predict-output.schema.json and grading.md
+- [X] T026 [P] Create Models/QuestionBodies/SpotTheBug/ the same way, from spot-the-bug.schema.json and grading.md
+- [X] T027 [P] Create Models/QuestionBodies/OrderCode/ the same way, from order-code.schema.json and grading.md
+- [X] T028 [P] Create Models/QuestionBodies/Matching/ the same way, from matching.schema.json and grading.md
+- [X] T029 [P] Create Models/QuestionBodies/ShortAnswer/ the same way, from short-answer.schema.json and grading.md
+- [X] T030 [P] Create Models/QuestionBodies/FixCode/ the same way, from fix-code.schema.json and grading.md
 
 ### Data layer and migrations
 
