@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tech-knowledge-tester.local/schemas/true-false.schema.json",
+  "title": "True / False",
+  "description": "A statement to judge.",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/envelope"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "true-false"
+    },
+    "content": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "$ref": "common.schema.json#/$defs/codeBlock"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "answer": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "type",
+    "content",
+    "answer"
+  ],
+  "unevaluatedProperties": false,
+  "examples": [
+    {
+      "type": "true-false",
+      "prompt": "A Java interface can contain default methods.",
+      "content": {},
+      "answer": {
+        "value": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tech-knowledge-tester.local/schemas/multiple-choice.schema.json",
+  "title": "Multiple choice",
+  "description": "One correct option.",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/envelope"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "multiple-choice"
+    },
+    "content": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "$ref": "common.schema.json#/$defs/codeBlock"
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/item"
+          },
+          "minItems": 2,
+          "maxItems": 8
+        }
+      },
+      "required": [
+        "options"
+      ],
+      "additionalProperties": false
+    },
+    "answer": {
+      "type": "object",
+      "properties": {
+        "optionId": {
+          "$ref": "common.schema.json#/$defs/id"
+        }
+      },
+      "required": [
+        "optionId"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "type",
+    "content",
+    "answer"
+  ],
+  "unevaluatedProperties": false,
+  "examples": [
+    {
+      "type": "multiple-choice",
+      "prompt": "Which keyword declares a constant in TypeScript?",
+      "content": {
+        "options": [
+          {
+            "id": "a",
+            "text": "const"
+          },
+          {
+            "id": "b",
+            "text": "let"
+          },
+          {
+            "id": "c",
+            "text": "var"
+          }
+        ]
+      },
+      "answer": {
+        "optionId": "a"
+      },
+      "explanation": "const bindings cannot be reassigned.",
+      "difficulty": "easy"
+    }
+  ]
+}

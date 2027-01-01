@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tech-knowledge-tester.local/schemas/order-code.schema.json",
+  "title": "Order the code",
+  "description": "Arrange lines or steps. Items are always shown shuffled.",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/envelope"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "order-code"
+    },
+    "content": {
+      "type": "object",
+      "properties": {
+        "language": {
+          "$ref": "common.schema.json#/$defs/language"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/item"
+          },
+          "minItems": 2,
+          "maxItems": 20
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "additionalProperties": false
+    },
+    "answer": {
+      "type": "object",
+      "properties": {
+        "order": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "minItems": 2,
+          "uniqueItems": true,
+          "description": "Every item id, in the correct order."
+        }
+      },
+      "required": [
+        "order"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "type",
+    "content",
+    "answer"
+  ],
+  "unevaluatedProperties": false,
+  "examples": [
+    {
+      "type": "order-code",
+      "prompt": "Arrange the lines to declare and print a variable.",
+      "content": {
+        "language": "java",
+        "items": [
+          {
+            "id": "a",
+            "text": "System.out.println(x);"
+          },
+          {
+            "id": "b",
+            "text": "int x = 5;"
+          }
+        ]
+      },
+      "answer": {
+        "order": [
+          "b",
+          "a"
+        ]
+      }
+    }
+  ]
+}

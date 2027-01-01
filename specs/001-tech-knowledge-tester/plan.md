@@ -97,6 +97,7 @@ backend/
 │   │   ├── Imports/                        # One extractor per source, shared question parser
 │   │   ├── QuestionTypes/                  # Schemas (embedded), validator, cross-field rules
 │   │   ├── Grading/                        # One grader per automatically graded type
+│   │   ├── Results/                        # Expected failures and validation errors, with their codes
 │   │   └── BusinessServiceRegistration.cs
 │   ├── TechKnowledgeTester.Data/           # Data layer
 │   │   ├── AppDbContext.cs

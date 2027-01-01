@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tech-knowledge-tester.local/schemas/multiple-select.schema.json",
+  "title": "Multiple select",
+  "description": "Choose all that apply.",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/envelope"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "multiple-select"
+    },
+    "content": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "$ref": "common.schema.json#/$defs/codeBlock"
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/item"
+          },
+          "minItems": 2,
+          "maxItems": 10
+        }
+      },
+      "required": [
+        "options"
+      ],
+      "additionalProperties": false
+    },
+    "answer": {
+      "type": "object",
+      "properties": {
+        "optionIds": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "optionIds"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "type",
+    "content",
+    "answer"
+  ],
+  "unevaluatedProperties": false,
+  "examples": [
+    {
+      "type": "multiple-select",
+      "prompt": "Which of these are Java primitive types?",
+      "content": {
+        "options": [
+          {
+            "id": "a",
+            "text": "int"
+          },
+          {
+            "id": "b",
+            "text": "String"
+          },
+          {
+            "id": "c",
+            "text": "boolean"
+          }
+        ]
+      },
+      "answer": {
+        "optionIds": [
+          "a",
+          "c"
+        ]
+      }
+    }
+  ]
+}

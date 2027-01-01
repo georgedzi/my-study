@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tech-knowledge-tester.local/schemas/short-answer.schema.json",
+  "title": "Short answer",
+  "description": "A free-text explanation, marked by the learner or by Claude.",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/envelope"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "short-answer"
+    },
+    "content": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "$ref": "common.schema.json#/$defs/codeBlock"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "answer": {
+      "type": "object",
+      "properties": {
+        "modelAnswer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8000,
+          "pattern": "\\S"
+        },
+        "keyPoints": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "maxItems": 10,
+          "description": "What a correct answer must mention."
+        }
+      },
+      "required": [
+        "modelAnswer"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "type",
+    "content",
+    "answer"
+  ],
+  "unevaluatedProperties": false,
+  "examples": [
+    {
+      "type": "short-answer",
+      "prompt": "What is dependency injection?",
+      "content": {},
+      "answer": {
+        "modelAnswer": "A pattern where an object receives its dependencies from outside instead of creating them.",
+        "keyPoints": [
+          "Dependencies are supplied from outside"
+        ]
+      }
+    }
+  ]
+}

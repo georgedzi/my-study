@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tech-knowledge-tester.local/schemas/fix-code.schema.json",
+  "title": "Fix the code",
+  "description": "A broken snippet to rewrite, marked by the learner or by Claude. The code is never run.",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/envelope"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "fix-code"
+    },
+    "content": {
+      "type": "object",
+      "properties": {
+        "language": {
+          "$ref": "common.schema.json#/$defs/language"
+        },
+        "code": {
+          "$ref": "common.schema.json#/$defs/codeText"
+        }
+      },
+      "required": [
+        "language",
+        "code"
+      ],
+      "additionalProperties": false
+    },
+    "answer": {
+      "type": "object",
+      "properties": {
+        "modelAnswer": {
+          "$ref": "common.schema.json#/$defs/codeText"
+        },
+        "keyPoints": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "maxItems": 10,
+          "description": "What a correct fix must do."
+        }
+      },
+      "required": [
+        "modelAnswer"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "type",
+    "content",
+    "answer"
+  ],
+  "unevaluatedProperties": false,
+  "examples": [
+    {
+      "type": "fix-code",
+      "prompt": "Fix the string comparison.",
+      "content": {
+        "language": "java",
+        "code": "if (name == \"Ada\") { greet(); }"
+      },
+      "answer": {
+        "modelAnswer": "if (\"Ada\".equals(name)) { greet(); }",
+        "keyPoints": [
+          "Compares with equals"
+        ]
+      }
+    }
+  ]
+}

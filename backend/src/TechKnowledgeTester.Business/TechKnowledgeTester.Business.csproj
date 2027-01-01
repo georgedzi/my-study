@@ -9,4 +9,9 @@
     <PackageReference Include="JsonSchema.Net" Version="8.0.5" />
   </ItemGroup>
 
+  <!-- The live copy of the question schemas (plan "Structure Decision"). -->
+  <ItemGroup>
+    <EmbeddedResource Include="QuestionTypes\Schemas\*.schema.json" LogicalName="%(Filename)%(Extension)" />
+  </ItemGroup>
+
 </Project>

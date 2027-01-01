@@ -39,7 +39,7 @@ A question is stored only if it passes both its [JSON Schema](./question-types/)
 }
 ```
 
-`path` is a JSON Pointer into the submitted question. Codes are `schema`, `duplicate-id`, `duplicate-text`, `unknown-option`, `blank-mismatch`, `line-out-of-range`, `order-mismatch`, `pair-mismatch`, `duplicate`, `type-not-requested`, and `count-exceeded`. The last three apply only to Claude's submissions.
+`path` is a JSON Pointer into the submitted question. A missing field is reported at its own path, such as `/answer`. All errors are returned together, with two exceptions: the cross-field rules run only when `content` and `answer` match the schema, and text with a broken character is reported before anything else is checked. Codes are `schema`, `duplicate-id`, `duplicate-text`, `unknown-option`, `blank-mismatch`, `line-out-of-range`, `order-mismatch`, `pair-mismatch`, `duplicate`, `type-not-requested`, and `count-exceeded`. The last three apply only to Claude's submissions.
 
 ## Responses and grading
 

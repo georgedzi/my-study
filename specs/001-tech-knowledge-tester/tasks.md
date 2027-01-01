@@ -117,20 +117,20 @@ Until a command's project exists, the checkpoint skips it.
 
 ### Question schemas and validation
 
-- [ ] T044 Copy contracts/question-types/*.schema.json into Business/QuestionTypes/Schemas/ as embedded resources; from now on this copy is the live one (plan "Structure Decision")
-- [ ] T045 Create Business/Results/ValidationError.cs with `code`, `path`, and `message`, and Business/Results/ErrorCodes.cs with the codes in grading.md "Validation errors"
-- [ ] T046 Create Business/Results/Result.cs and Business/Results/Failure.cs so expected failures are returned with a code from api.md "Conventions" and "Conflict codes" rather than thrown (constitution Technology Standards). The plan does not name this folder; see report gap G3
-- [ ] T047 Write Tests/Unit/QuestionTypes/SchemaValidationTests.cs: each schema's own example is valid; for each type, a missing answer, an empty or whitespace prompt, a prompt of 4,001 characters, and an unknown difficulty each return code `schema` with a JSON Pointer path (grading.md "Validation errors", common.schema.json)
-- [ ] T048 [P] Write Tests/Unit/QuestionTypes/MultipleChoiceRulesTests.cs for duplicate ids, duplicate texts, and an unknown option (grading.md "Cross-field rules")
-- [ ] T049 [P] Write Tests/Unit/QuestionTypes/MultipleSelectRulesTests.cs for the same rules applied to every entry in `optionIds` (grading.md "Cross-field rules")
-- [ ] T050 [P] Write Tests/Unit/QuestionTypes/FillInCodeRulesTests.cs for duplicate markers, and markers that do not match `blanks` one to one (grading.md "Cross-field rules")
-- [ ] T051 [P] Write Tests/Unit/QuestionTypes/SpotTheBugRulesTests.cs for line 0, a line past the end, and a blank line (grading.md "Cross-field rules")
-- [ ] T052 [P] Write Tests/Unit/QuestionTypes/OrderCodeRulesTests.cs for duplicate ids and an `order` that misses or repeats an id (grading.md "Cross-field rules")
-- [ ] T053 [P] Write Tests/Unit/QuestionTypes/MatchingRulesTests.cs for duplicate ids per side, a left item in no pair or two pairs, a right item used twice, and duplicate right texts (grading.md "Cross-field rules")
-- [ ] T054 Create Business/QuestionTypes/ICrossFieldRule.cs and one rule class per type with rules: MultipleChoiceRule.cs, MultipleSelectRule.cs, FillInCodeRule.cs, SpotTheBugRule.cs, OrderCodeRule.cs, and MatchingRule.cs (grading.md "Cross-field rules", Principle I)
-- [ ] T055 Create Business/QuestionTypes/QuestionBodySerializer.cs, which reads and writes data-model.md Question.Body as the typed records for its type (research R3)
-- [ ] T056 Create Business/QuestionTypes/IQuestionValidator.cs and QuestionValidator.cs: validate against the schema, then the type's rule, and return every error found (grading.md introduction, research R4)
-- [ ] T057 Create Business/QuestionTypes/QuestionTypeCatalog.cs, which lists each type's name, schema, and example, and Business/BusinessServiceRegistration.cs with `AddBusinessServices()` (api.md "Topics and question types", Principle II)
+- [X] T044 Copy contracts/question-types/*.schema.json into Business/QuestionTypes/Schemas/ as embedded resources; from now on this copy is the live one (plan "Structure Decision")
+- [X] T045 Create Business/Results/ValidationError.cs with `code`, `path`, and `message`, and Business/Results/ErrorCodes.cs with the codes in grading.md "Validation errors"
+- [X] T046 Create Business/Results/Result.cs and Business/Results/Failure.cs so expected failures are returned with a code from api.md "Conventions" and "Conflict codes" rather than thrown (constitution Technology Standards). The plan does not name this folder; see report gap G3
+- [X] T047 Write Tests/Unit/QuestionTypes/SchemaValidationTests.cs: each schema's own example is valid; for each type, a missing answer, an empty or whitespace prompt, a prompt of 4,001 characters, and an unknown difficulty each return code `schema` with a JSON Pointer path (grading.md "Validation errors", common.schema.json)
+- [X] T048 [P] Write Tests/Unit/QuestionTypes/MultipleChoiceRulesTests.cs for duplicate ids, duplicate texts, and an unknown option (grading.md "Cross-field rules")
+- [X] T049 [P] Write Tests/Unit/QuestionTypes/MultipleSelectRulesTests.cs for the same rules applied to every entry in `optionIds` (grading.md "Cross-field rules")
+- [X] T050 [P] Write Tests/Unit/QuestionTypes/FillInCodeRulesTests.cs for duplicate markers, and markers that do not match `blanks` one to one (grading.md "Cross-field rules")
+- [X] T051 [P] Write Tests/Unit/QuestionTypes/SpotTheBugRulesTests.cs for line 0, a line past the end, and a blank line (grading.md "Cross-field rules")
+- [X] T052 [P] Write Tests/Unit/QuestionTypes/OrderCodeRulesTests.cs for duplicate ids and an `order` that misses or repeats an id (grading.md "Cross-field rules")
+- [X] T053 [P] Write Tests/Unit/QuestionTypes/MatchingRulesTests.cs for duplicate ids per side, a left item in no pair or two pairs, a right item used twice, and duplicate right texts (grading.md "Cross-field rules")
+- [X] T054 Create Business/QuestionTypes/ICrossFieldRule.cs and one rule class per type with rules: MultipleChoiceRule.cs, MultipleSelectRule.cs, FillInCodeRule.cs, SpotTheBugRule.cs, OrderCodeRule.cs, and MatchingRule.cs (grading.md "Cross-field rules", Principle I)
+- [X] T055 Create Business/QuestionTypes/QuestionBodySerializer.cs, which reads and writes data-model.md Question.Body as the typed records for its type (research R3)
+- [X] T056 Create Business/QuestionTypes/IQuestionValidator.cs and QuestionValidator.cs: validate against the schema, then the type's rule, and return every error found (grading.md introduction, research R4)
+- [X] T057 Create Business/QuestionTypes/QuestionTypeCatalog.cs, which lists each type's name, schema, and example, and Business/BusinessServiceRegistration.cs with `AddBusinessServices()` (api.md "Topics and question types", Principle II)
 
 ### API request pipeline
 
