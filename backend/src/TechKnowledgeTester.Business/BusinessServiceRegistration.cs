@@ -9,6 +9,7 @@ public static class BusinessServiceRegistration
     public static IServiceCollection AddBusinessServices(this IServiceCollection services)
     {
         services.AddSingleton<QuestionTypeCatalog>();
+        services.AddSingleton<IQuestionTypeCatalog>(provider => provider.GetRequiredService<QuestionTypeCatalog>());
         services.AddSingleton<SchemaChecker>();
         services.AddSingleton<IQuestionValidator, QuestionValidator>();
         services.AddSingleton<ICrossFieldRule, MultipleChoiceRule>();

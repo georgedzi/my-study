@@ -143,7 +143,8 @@ Versions were checked on 2026-12-19. Runtime requirements come from the official
 - **Security headers**: set when the response starts, because the exception handler clears headers set earlier. The policy allows only the app's own content, plus inline styles, which Angular and CodeMirror add at run time. Angular's inlining of critical CSS is turned off, because it relies on an inline script.
 - **Exception handling**: the framework already treats a request cancelled by the browser as normal, not as an error. Malformed requests keep their 4xx status instead of becoming 500. Status code pages give empty errors, such as 405, the problem format.
 - **Request guard**: 403 for a foreign origin, 415 for a wrong content type. In development, `http://localhost:4200` is also allowed. File upload endpoints turn off the framework's antiforgery check, since the guard does that job and there are no sign-in cookies.
-- **Routing**: `UseRouting()` must be called explicitly after static files. Otherwise the framework puts it first, and the fallback endpoint stops static files from being served.
+- **Routing**: `UseRouting()` must be called explicitly after static files. Otherwise the framework puts it first.
+- **Fallback**: a pipeline branch for requests that matched no endpoint, not a fallback endpoint. An endpoint that matches every path would turn a 405 into a 404 or the front end's page.
 - **Upload limits**: set on the import endpoint only: 20 MB per file and 210 MB for the whole request, which fits 10 images. Other endpoints keep the server's default of 30 MB.
 
 **Rationale**: Built-in middleware is maintained and tested by Microsoft. Only the headers and the guard have no suitable built-in version.

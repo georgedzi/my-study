@@ -4,6 +4,8 @@
     <!-- xUnit v3 test projects build as executables. -->
     <OutputType>Exe</OutputType>
     <IsPackable>false</IsPackable>
+    <!-- Lets AddValidation() find the request types of endpoints that exist only in tests. Web projects have this by default. -->
+    <InterceptorsNamespaces>$(InterceptorsNamespaces);Microsoft.Extensions.Validation.Generated</InterceptorsNamespaces>
   </PropertyGroup>
 
   <ItemGroup>

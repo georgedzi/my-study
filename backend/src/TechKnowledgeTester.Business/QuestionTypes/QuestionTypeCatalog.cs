@@ -5,7 +5,7 @@ using TechKnowledgeTester.Models.Enums;
 namespace TechKnowledgeTester.Business.QuestionTypes;
 
 /// <summary>Every question type with its schema and example, read once from the embedded schema files.</summary>
-public sealed class QuestionTypeCatalog
+public sealed class QuestionTypeCatalog : IQuestionTypeCatalog
 {
     private const string CommonFile = "common.schema.json";
     private const string Definitions = "$defs";
@@ -23,7 +23,6 @@ public sealed class QuestionTypeCatalog
 
     public QuestionTypeInfo Get(QuestionType type) => _byType[type];
 
-    /// <summary>Finds a type by its text value, or returns null.</summary>
     public QuestionTypeInfo? Find(string name) => EnumText.TryParse<QuestionType>(name, out var type) ? Get(type) : null;
 
     /// <summary>
